@@ -1,0 +1,48 @@
+﻿# Backend Tests (pytest -v)
+============================= test session starts =============================
+platform win32 -- Python 3.11.9, pytest-8.3.4, pluggy-1.7.0 -- C:\Users\diwak\Downloads\event-ticket-booking\event-ticket-booking\backend\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: C:\Users\diwak\Downloads\event-ticket-booking\event-ticket-booking\backend
+configfile: pytest.ini
+testpaths: tests
+plugins: anyio-4.16.0
+collecting ... collected 11 items
+
+tests/test_auth_events.py::test_registration_duplicate_email_and_login PASSED [  9%]
+tests/test_auth_events.py::test_admin_only_event_management PASSED       [ 18%]
+tests/test_auth_events.py::test_unauthenticated_endpoints_rejected PASSED [ 27%]
+tests/test_auth_events.py::test_upcoming_list_and_search_filters PASSED  [ 36%]
+tests/test_auth_events.py::test_admin_update_add_seats_and_delete_event PASSED [ 45%]
+tests/test_booking.py::test_user_can_book_and_cancel_and_inventory_is_restored PASSED [ 54%]
+tests/test_booking.py::test_invalid_ticket_count_does_not_change_inventory PASSED [ 63%]
+tests/test_booking.py::test_past_event_cannot_be_booked PASSED           [ 72%]
+tests/test_booking.py::test_cannot_cancel_twice_or_cancel_another_users_booking PASSED [ 81%]
+tests/test_booking.py::test_cannot_cancel_booking_after_event_starts PASSED [ 90%]
+tests/test_booking.py::test_duplicate_event_code_rejected PASSED         [100%]
+
+============================== warnings summary ===============================
+.venv\Lib\site-packages\starlette\testclient.py:40
+  C:\Users\diwak\Downloads\event-ticket-booking\event-ticket-booking\backend\.venv\Lib\site-packages\starlette\testclient.py:40: DeprecationWarning: The anyio.abc.BlockingPortal alias is deprecated, use anyio.from_thread.BlockingPortal instead.
+    _PortalFactoryType = typing.Callable[[], typing.ContextManager[anyio.abc.BlockingPortal]]
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+======================= 11 passed, 1 warning in 11.30s ========================
+
+# Frontend Tests (npm test)
+
+> event-ticket-booking-ui@1.0.0 test
+> vitest run
+
+
+[1m[7m[36m RUN [39m[27m[22m [36mv2.1.8 [39m[90mC:/Users/diwak/Downloads/event-ticket-booking/event-ticket-booking/frontend[39m
+
+ [32m✓[39m src/App.test.jsx [2m([22m[2m3 tests[22m[2m)[22m[33m 1471[2mms[22m[39m
+   [33m[2m✓[22m[39m Encore[2m > [22mrenders upcoming events, disables Book on sold-out events, and supports search filters [33m555[2mms[22m[39m
+   [33m[2m✓[22m[39m Encore[2m > [22mlets a user book tickets and cancel from My Bookings, and shows admin tools for admins [33m633[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m3 passed[39m[22m[90m (3)[39m
+[2m   Start at [22m 14:44:10
+[2m   Duration [22m 10.50s[2m (transform 472ms, setup 714ms, collect 1.11s, tests 1.47s, environment 3.14s, prepare 617ms)[22m
+
+
