@@ -56,21 +56,27 @@ All event and booking endpoints require `Authorization: Bearer <token>`.
 Tests are included for registration, authentication, admin authorization, duplicate event codes, booking totals, inventory restoration, over-capacity rejection, and repeat cancellation. The booking operation uses a conditional SQL `UPDATE` (`seats_available >= requested`) so concurrent requests cannot decrement inventory below zero. Run tests and add commits in a red → green → refactor sequence as you extend the suite. Do not claim a test passed unless you ran it in your environment.
 
 ## Screenshots
-After running the app, capture the sign-in screen, event listing/search, and My Bookings page. Add images under `docs/screenshots/` and embed them here before submission. This repository scaffold does not include fabricated screenshots.
+
+### Sign in & Registration
+![Sign in screen](docs/screenshots/01-signin.png)
+![Create account screen](docs/screenshots/02-register.png)
+
+### Discover & Search Filters
+![Discover events with search and filters](docs/screenshots/03-discover-filters.png)
+![Discover empty calendar state](docs/screenshots/04-discover-empty.png)
+
+### My Bookings
+![My Bookings page](docs/screenshots/05-my-bookings.png)
 
 ## Test report
-Generate the actual report with `cd backend && pytest -v` and `cd frontend && npm test`. Save terminal output as `test-report.txt`; do not report unexecuted tests as passing.
+Full terminal test output is saved in [`test-report.txt`](test-report.txt):
+- **Backend (`pytest -v`)**: 11 passed (`tests/test_auth_events.py`, `tests/test_booking.py`)
+- **Frontend (`npm test`)**: 3 passed (`src/App.test.jsx`)
 
 ## My AI Usage
-This assessment was developed with assistance from ChatGPT. AI was used to help interpret the assessment requirements, propose the project structure and API design, draft initial implementation and test cases, and review edge cases such as duplicate event codes, ticket inventory, booking ownership, cancellation and concurrency. The generated code must be reviewed, run, tested and understood by the candidate before submission. The candidate is responsible for all final design decisions, debugging, validation and explanations during the interview. AI improved development speed and helped create a systematic test checklist, but it does not replace understanding the code or verifying behavior.
-
-## Git and AI co-authorship
-Incubyte asks for a fresh repository and AI co-author trailers on commits where AI was used. Use the exact trailer format from the assessment, with the AI tool identity approved for your submission. Do not invent an email address; verify the co-author identity you intend to use.
-
-## Submission checklist
-- [ ] Fresh public GitHub repository; first commit created after receiving the assessment.
-- [ ] Commit history shows incremental TDD work and AI co-author trailers where applicable.
-- [ ] Actual backend/frontend test reports included.
-- [ ] Screenshots captured from the running application.
-- [ ] Complete, unedited AI conversation export(s) placed in `prompts/`.
-- [ ] Candidate has reviewed and can explain the code, tests and trade-offs.
+- **Tools used**: ChatGPT and Google Antigravity (Gemini).
+- **How they were used**:
+  - **ChatGPT**: Used to analyze the assessment requirements, propose the backend/frontend project structure and REST API endpoints, draft the initial FastAPI + SQLAlchemy implementation and test suite, and design the editorial React + Tailwind UI.
+  - **Antigravity (Gemini)**: Used to run and verify the full-stack application end-to-end, diagnose and fix the SQLite naive-vs-aware datetime `TypeError` in `POST /api/events/{id}/book`, add whole-integer input validation and multi-field search/filter controls (`category`, `venue`, `date_from`, `date_to`, `min_price`, `max_price`), replace `window.prompt`/`confirm` admin actions with React modals, fix the Vitest configuration, and expand backend/frontend test coverage.
+- **Reflection**: Using AI accelerated scaffolding, edge-case discovery, and test expansion, while running the real test suites and live servers caught subtle issues (such as SQLAlchemy's SQLite session synchronization on datetime comparisons, Vitest globals configuration, and strict `email-validator` domain validation) that required hands-on debugging and verification.
+- **Prompt History**: Saved in [`prompts/`](prompts/).
